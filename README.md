@@ -2,6 +2,8 @@
 
 Solskola är en samling övningar för barn som fungerar direkt i webbläsaren på en dator eller iPad. Den första övningen är **Klockan**. Barnet får läsa av en analog klocka och själv flytta visarna. De grå korten visar idéer för kommande övningar.
 
+Jag började med Solskola för att vi ville ha ett enkelt och roligt sätt att öva på klockan hemma. Jag har inga ambitioner att bygga en perfekt eller heltäckande samling övningar. Jag gör det vi själva har nytta av och delar det gärna med andra familjer.
+
 **Svenska** är förvalt. Byt till **English** under kugghjulet på startsidan. Inget konto behövs.
 
 [English overview](#english) · [Kom igång lokalt](#run-locally) · [Bidra / Contribute](CONTRIBUTING.md)
@@ -33,6 +35,8 @@ Under kugghjulet på startsidan kan du välja språk, ljud och animationer. Väl
 **Föräldrar** visar upp till 50 rundor med svar, omförsök och tid per försök. Alla som använder samma webbläsarprofil på den här webbplatsen delar historiken och kan se eller radera den. På en delad enhet kan du välja **Föräldrar → Radera historik** efteråt. Resultaten synkas inte mellan enheter.
 
 ## English
+
+I started Solskola because our family wanted a simple, fun way to practise telling time at home. I’m not aiming for a perfect or comprehensive collection of exercises. I build what we find useful and share it in case it helps other families too.
 
 Solskola is a Swedish-first collection of browser exercises for children. **Clock** is the first playable exercise. The grey cards are placeholders. To switch languages, open the gear on the homepage and choose **Språk → English**.
 
