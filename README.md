@@ -1,5 +1,7 @@
 # Solskola
 
+**[Öppna Solskola](https://coriakin.github.io/skola/)** · [Gå direkt till Klockan](https://coriakin.github.io/skola/#/klockan)
+
 Solskola är en samling övningar för barn som fungerar direkt i webbläsaren på en dator eller iPad. Den första övningen är **Klockan**. Barnet får läsa av en analog klocka och själv flytta visarna. De grå korten visar idéer för kommande övningar.
 
 Jag började med Solskola för att vi ville ha ett enkelt och roligt sätt att öva på klockan hemma. Jag har inga ambitioner att bygga en perfekt eller heltäckande samling övningar. Jag gör det vi själva har nytta av och delar det gärna med andra familjer.
@@ -36,6 +38,8 @@ Under kugghjulet på startsidan kan du välja språk, ljud och animationer. Väl
 
 ## English
 
+[Open Solskola](https://coriakin.github.io/skola/) · [Practise telling time](https://coriakin.github.io/skola/#/klockan)
+
 I started Solskola because our family wanted a simple, fun way to practise telling time at home. I’m not aiming for a perfect or comprehensive collection of exercises. I build what we find useful and share it in case it helps other families too.
 
 Solskola is a Swedish-first collection of browser exercises for children. **Clock** is the first playable exercise. The grey cards are placeholders. To switch languages, open the gear on the homepage and choose **Språk → English**.
@@ -57,7 +61,9 @@ Open the address printed by Vite. Append `#/klockan` to the homepage URL to go s
 
 ## Static hosting
 
-Run `npm run build` and publish the contents of `dist/` on a static host. For GitHub Pages, use `dist/` as the Pages artifact. Relative asset paths and hash navigation support a project subdirectory. The app serves its own fonts, images and sound effects.
+The [Checks workflow](.github/workflows/checks.yml) publishes `dist/` to GitHub Pages after checks pass on a push to `main`. Pull requests run the checks without deploying.
+
+To host your own copy, run `npm run build` and publish the contents of `dist/` on a static host. Relative asset paths and hash navigation support a project subdirectory. The app serves its own fonts, images and sound effects.
 
 ## License and credits
 
