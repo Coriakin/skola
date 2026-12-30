@@ -1,0 +1,321 @@
+.home #scene,
+.home #score,
+.home #home,
+body:not(.home) .brand > img {
+  display: none;
+}
+#home {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: white;
+  color: inherit;
+  box-shadow: var(--lift);
+  border-radius: 50%;
+}
+#home svg {
+  stroke-width: 2.5;
+}
+.home header {
+  padding: 0 2.2vw;
+  height: max(62px, 10svh);
+}
+.home .brand {
+  font-size: clamp(23px, 2.7vw, 46px);
+}
+.home main {
+  padding: 0 0 5svh;
+  --tile: min(22.3vw, 32svh);
+  --gap: min(1.45vw, 2.2svh);
+  color: #102c51;
+}
+.home h1 {
+  font-size: clamp(30px, min(5.4vw, 8.2svh), 96px);
+  margin: 0 auto 4svh;
+  max-width: 94vw;
+  text-wrap: balance;
+}
+.subjects {
+  margin: auto;
+  display: grid;
+  justify-content: center;
+  grid-template-columns: repeat(3, var(--tile));
+  gap: calc(var(--gap) + 4px) var(--gap);
+}
+.subjects .subject {
+  width: var(--tile);
+  height: calc(var(--tile) * 0.96);
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  position: relative;
+  gap: 0;
+  padding: 0;
+  background: white;
+  border-radius: 13%;
+  color: inherit;
+  text-decoration: none;
+  font: 620 calc(var(--tile) * 0.135)/1.2 var(--display);
+  box-shadow:
+    0 calc(var(--tile) * 0.026) #bddff6,
+    0 calc(var(--tile) * 0.05) calc(var(--tile) * 0.045) #17517b38;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.picture {
+  height: 78%;
+  width: 94%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.picture > img {
+  width: 95%;
+  height: 93%;
+  position: absolute;
+  object-fit: contain;
+  clip-path: inset(2% 2% 0 round 9%);
+}
+.subject:disabled {
+  background: #fafbfd;
+  color: #627187;
+  cursor: default;
+  box-shadow:
+    0 calc(var(--tile) * 0.022) #bccfdb,
+    0 8px 13px #2469a32e;
+}
+.subject:disabled .picture {
+  filter: grayscale(0.7);
+  opacity: 0.74;
+}
+.subject:disabled > svg {
+  position: absolute;
+  width: 10%;
+  height: auto;
+  top: 6%;
+  right: 6%;
+  padding: 1.6%;
+  background: #e2ebf1;
+  border-radius: 50%;
+}
+.clock-art {
+  position: absolute;
+  height: 96%;
+  aspect-ratio: 1.3;
+}
+.clock-art .dial {
+  position: absolute;
+  width: 75%;
+  left: 0;
+  bottom: 0;
+  filter: drop-shadow(0 3px 2px #994c1733);
+}
+.clock-art img {
+  height: 96%;
+  position: absolute;
+  right: -3%;
+  bottom: 3%;
+  animation: peek 7s ease-in-out infinite;
+  transform-origin: 20% 75%;
+}
+@keyframes peek {
+  0%,
+  48%,
+  79%,
+  100% {
+    transform: rotate(0);
+  }
+  60%,
+  65% {
+    transform: translate(-58%, 3%) rotate(-12deg);
+  }
+  73% {
+    transform: translateX(2%) rotate(5deg);
+  }
+}
+@media (hover: hover) {
+  a.subject:hover {
+    transform: translateY(-4px);
+  }
+}
+a.subject:active {
+  transform: translateY(4px) scale(0.96);
+}
+a.subject {
+  transition: transform 0.18s cubic-bezier(0.25, 1.8, 0.5, 1);
+}
+.schoolyard {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: url("/home/yard.webp") center/100% 100% no-repeat;
+  pointer-events: none;
+}
+.cloud {
+  position: absolute;
+  width: 34%;
+  animation: drift 38s ease-in-out infinite alternate;
+}
+.cloud.left {
+  left: -20%;
+  top: 10%;
+}
+.cloud.right {
+  right: -17%;
+  top: 35%;
+  width: 27%;
+  animation-direction: alternate-reverse;
+}
+@keyframes drift {
+  to {
+    transform: translateX(34%);
+  }
+}
+.flag {
+  position: absolute;
+  left: 9.25%;
+  top: 36.7%;
+  height: 13%;
+  width: 2px;
+  background: #d3d8d8;
+  box-shadow: 1px 0 #876b50;
+  transform-origin: bottom;
+}
+.flag:before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -3px;
+  background: #ffbc18;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+}
+.flag span {
+  position: absolute;
+  left: 2px;
+  top: 6%;
+  width: 3.8vw;
+  aspect-ratio: 1.6;
+  display: flex;
+  transform: skewY(14deg);
+  transform-origin: left;
+}
+.flag i {
+  width: 3.125%;
+  background: linear-gradient(#006bb0 40%, #ffda27 40% 60%, #006bb0 60%);
+  animation: flutter 1.65s ease-in-out infinite alternate;
+  animation-delay: calc(-0.056s * var(--i));
+  box-shadow: 1px 0 #006bb0;
+}
+.flag i:nth-child(n + 11):nth-child(-n + 14) {
+  background: #ffda27;
+}
+@keyframes flutter {
+  from {
+    transform: translateY(calc(-0.28% * var(--i)));
+    filter: brightness(0.85);
+  }
+  to {
+    transform: translateY(calc(0.28% * var(--i)));
+    filter: brightness(1.15);
+  }
+}
+.butterfly {
+  width: clamp(24px, 3vw, 55px);
+  position: absolute;
+  top: 85%;
+  left: -6%;
+  animation: meadow 22s linear infinite;
+  filter: drop-shadow(0 2px 2px #38201830);
+}
+.butterfly:last-child {
+  animation-delay: -13s;
+  animation-duration: 32s;
+  animation-direction: reverse;
+}
+.wing {
+  animation: flap 0.23s ease-in-out alternate infinite;
+}
+@keyframes flap {
+  to {
+    transform: scaleX(0.18);
+  }
+}
+@keyframes meadow {
+  0% {
+    transform: translate(0, 0) rotate(25deg);
+  }
+  9% {
+    transform: translate(17vw, -9svh) rotate(35deg);
+  }
+  17% {
+    transform: translate(34vw, 6svh) rotate(70deg);
+  }
+  27% {
+    transform: translate(53vw, 3svh) rotate(30deg);
+  }
+  38% {
+    transform: translate(81vw, 8svh) rotate(50deg);
+  }
+  49% {
+    transform: translate(115vw, -18svh) rotate(25deg);
+  }
+  100% {
+    transform: translate(115vw, -18svh);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .home main {
+    --tile: min(40vw, 24svh);
+    --gap: 2svh;
+  }
+  .subjects {
+    grid-template-columns: repeat(2, var(--tile));
+  }
+  .home h1 {
+    margin: 1svh auto 3svh;
+    font-size: min(6.7vw, 5.5svh);
+  }
+  .schoolyard {
+    background: #83d3ff;
+  }
+  .schoolyard::before {
+    content: "";
+    position: absolute;
+    inset: 30% 0 0;
+    background: url("/home/yard.webp") center/100% 100%;
+    mask-image: linear-gradient(transparent, black 18%);
+  }
+  .flag {
+    top: 55.7%;
+    height: 9.1%;
+  }
+}
+@media (max-width: 530px) {
+  .home main {
+    --tile: min(43vw, 24svh);
+  }
+  .home .brand span {
+    display: inline;
+  }
+  .home .brand {
+    font-size: 20px;
+  }
+  .home h1 {
+    font-size: 7vw;
+  }
+  .home header {
+    padding: 0 3vw;
+  }
+  #home {
+    width: 40px;
+    height: 40px;
+  }
+}
+.reduce-motion .butterfly {
+  display: none;
+}

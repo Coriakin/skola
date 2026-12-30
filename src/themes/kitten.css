@@ -1,0 +1,105 @@
+.boat .pet,
+.boat .pet:hover:enabled,
+.boat .pet:active:enabled {
+  position: absolute;
+  inset: 3% 6% 30% 10%;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.boat.happy .pet {
+  pointer-events: none;
+}
+.boat[data-mood] .blink {
+  animation: none;
+}
+.kitten .shades {
+  position: absolute;
+  top: 0;
+  left: 10.05%;
+  width: 60.13%;
+  opacity: 0;
+  mask-image: radial-gradient(ellipse at 50% 50%, black 61%, transparent 71%);
+}
+[data-mood="cool"] .shades,
+[data-mood="purr"] .chew,
+[data-mood="smile"] .chew,
+[data-mood="wink"] .wink,
+[data-mood="lick"] .lick {
+  opacity: 1;
+}
+[data-mood="cool"] .kitten {
+  animation: strut 1.1s ease-in-out 2;
+}
+[data-mood="smile"] .kitten,
+[data-mood="wink"] .kitten,
+[data-mood="lick"] .kitten {
+  animation: nuzzle 0.85s ease-in-out;
+}
+[data-mood="purr"] .kitten {
+  animation: nuzzle 1.6s ease-in-out infinite;
+}
+.affection svg {
+  position: absolute;
+  width: 18%;
+  left: 0;
+  top: 24%;
+  opacity: 0;
+}
+.affection svg:nth-child(2) {
+  left: 60%;
+  top: 12%;
+  width: 15%;
+  animation-delay: 0.33s;
+}
+.affection svg:nth-child(3) {
+  left: 76%;
+  top: 33%;
+  width: 20%;
+  animation-delay: 0.67s;
+}
+[data-mood="purr"] .affection svg {
+  animation-name: float-heart;
+  animation-duration: 1.35s;
+  animation-iteration-count: infinite;
+}
+@keyframes float-heart {
+  0% {
+    transform: translateY(15%) scale(0.3);
+  }
+  24% {
+    opacity: 1;
+    transform: translateY(-45%) rotate(-12deg);
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-200%) rotate(16deg) scale(0.8);
+  }
+}
+@keyframes strut {
+  25% {
+    transform: rotate(-5deg) translateY(-4%);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes nuzzle {
+  45% {
+    transform: rotate(4deg) translateY(-4%);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+}
+.reduce-motion [data-mood="purr"] .affection svg {
+  opacity: 1;
+}

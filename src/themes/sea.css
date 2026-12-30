@@ -1,0 +1,269 @@
+.kitten {
+  position: relative;
+  transform-origin: 50% 85%;
+}
+.kitten img {
+  display: block;
+  width: 100%;
+}
+/* These two cels share the crop (126,126,628,440) on the 1254px original. */
+.kitten .face {
+  position: absolute;
+  left: 10.05%;
+  top: 10.05%;
+  width: 50.08%;
+  opacity: 0;
+  mask-image: radial-gradient(ellipse at center, black 54%, transparent 71%);
+}
+.kitten .blink {
+  mask-image:
+    radial-gradient(ellipse 14% 20% at 35% 33%, black 78%, transparent),
+    radial-gradient(ellipse 15% 21% at 69% 50%, black 78%, transparent);
+  animation: blink 6s steps(1) infinite;
+}
+@keyframes blink {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+.catch,
+.delight svg {
+  position: absolute;
+  opacity: 0;
+}
+.catch {
+  width: 34%;
+  left: 32.5%;
+  top: 31%;
+  transform-origin: 80% 50%;
+  filter: drop-shadow(0 1px 1px #86420255);
+}
+.catch svg {
+  display: block;
+  width: 100%;
+}
+.delight svg {
+  width: 15%;
+  left: 58%;
+  top: 24%;
+}
+.delight svg:first-child {
+  left: 4%;
+  top: 28%;
+  --drift: -70%;
+}
+.delight svg:nth-child(2) {
+  width: 22%;
+  left: 66%;
+  top: 11%;
+  --drift: 12%;
+}
+.delight svg:last-child {
+  left: 78%;
+  top: 32%;
+  --drift: 50%;
+}
+
+.happy .kitten {
+  animation: savour var(--meal) ease-in-out;
+}
+.happy .catch {
+  animation:
+    leap var(--meal) linear,
+    bite var(--meal) linear;
+}
+.happy .chew {
+  animation: chew var(--meal) steps(1);
+}
+.happy .lick {
+  animation: lick var(--meal) steps(1);
+}
+.happy .blink {
+  animation: blink 6s var(--meal) steps(1) infinite;
+}
+.happy .delight svg {
+  animation: delight var(--meal) ease-out;
+}
+
+/* The fish's nose reaches the open mouth first. Leave the tail sticking
+   out for the first bite before the second bite pulls it inside. */
+@keyframes leap {
+  0% {
+    transform: translate(-335%, 225%) rotate(-65deg);
+  }
+  6% {
+    opacity: 1;
+  }
+  12% {
+    transform: translate(-245%, 45%) rotate(-42deg);
+  }
+  20% {
+    transform: translate(-170%, -7%) rotate(-6deg);
+  }
+  26% {
+    transform: translate(-120%, 3%) rotate(16deg);
+  }
+  33% {
+    transform: translate(-90%, -48%) rotate(-7deg);
+  }
+  38% {
+    transform: translate(-46%, -65%) rotate(-12deg) scale(0.85);
+  }
+  42% {
+    transform: translate(-46%, -78%) rotate(-24deg) scale(0.85);
+  }
+  47% {
+    opacity: 1;
+    transform: translate(-46%, -53%) rotate(-6deg) scale(0.85);
+  }
+  51%,
+  100% {
+    opacity: 0;
+    transform: translate(-8%, -66%) rotate(-9deg) scale(0.85);
+  }
+}
+@keyframes bite {
+  0%,
+  33% {
+    clip-path: inset(0 0 0 0);
+  }
+  38%,
+  47% {
+    clip-path: inset(0 62% 0 0);
+  }
+  51%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes chew {
+  0%,
+  44%,
+  69%,
+  94% {
+    opacity: 0;
+  }
+  36%,
+  50%,
+  82% {
+    opacity: 1;
+  }
+}
+@keyframes lick {
+  0%,
+  82% {
+    opacity: 0;
+  }
+  69% {
+    opacity: 1;
+  }
+}
+@keyframes savour {
+  0%,
+  18%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(2%) rotate(-2deg);
+  }
+  33% {
+    transform: translate(-6%, -5%) rotate(-5deg);
+  }
+  40% {
+    transform: translate(-3%, 1%) rotate(-2deg);
+  }
+  46% {
+    transform: translate(-3%, -3%) rotate(-3deg);
+  }
+  53%,
+  65% {
+    transform: translateY(1%) rotate(1deg);
+  }
+  59% {
+    transform: translateY(-2%) rotate(-1deg);
+  }
+  76% {
+    transform: translateY(-4%) rotate(4deg);
+  }
+  89% {
+    transform: rotate(1deg);
+  }
+}
+@keyframes delight {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(var(--drift), -70%) scale(1.14) rotate(10deg);
+  }
+  83% {
+    opacity: 1;
+    transform: translate(var(--drift), -102%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), -160%) scale(0.6);
+  }
+}
+
+.heart-cat {
+  display: none;
+}
+.boat.finished {
+  right: 50%;
+  bottom: 2%;
+  width: min(50svh, 72vw);
+  transform: translateX(50%);
+  z-index: 1;
+  animation: arrive 0.65s ease-out;
+}
+.finished:not([data-mood]) .kitten {
+  display: none;
+}
+.finished:not([data-mood]) .heart-cat {
+  display: block;
+  width: 100%;
+}
+.finished .delight svg {
+  animation: delight 1.45s -0.6s ease-out 3;
+}
+.finished .delight svg:nth-child(2) {
+  left: 82%;
+  width: 14%;
+  top: 19%;
+}
+.finished .delight svg:first-child {
+  left: 5%;
+  top: 35%;
+}
+.finished .delight svg:last-child {
+  left: 89%;
+  top: 44%;
+  width: 10%;
+}
+@keyframes arrive {
+  from {
+    transform: translate(50%, 10%) scale(0.6);
+  }
+  65% {
+    transform: translate(50%, -3%) scale(1.04);
+  }
+}
+@media (max-height: 520px) {
+  .boat.finished {
+    width: 36svh;
+  }
+}
+@media (max-width: 520px) and (orientation: portrait) {
+  .boat.finished {
+    width: min(50svh, 85vw);
+  }
+}
