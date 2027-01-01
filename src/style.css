@@ -25,13 +25,6 @@ body {
   background: url("/sea.webp") center/100% 100% no-repeat;
   z-index: -1;
 }
-.boat {
-  pointer-events: none;
-  position: absolute;
-  bottom: 2%;
-  right: 3%;
-  width: min(21vw, 23svh);
-}
 .boat-art {
   animation: bob 3s ease-in-out infinite;
 }
@@ -137,7 +130,7 @@ button:active:enabled {
 }
 main {
   text-align: center;
-  padding-top: 3svh;
+  padding-top: 2svh;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -153,10 +146,10 @@ h2,
   align-items: center;
   justify-content: center;
   gap: min(7vw, 10svh);
-  margin: 4svh auto 0;
+  margin: 3svh auto 0;
 }
 .dial {
-  width: min(40vw, 53svh, 600px);
+  width: min(40vw, 51svh, 600px);
   filter: drop-shadow(0 10px 6px #19588732);
   overflow: visible;
 }
@@ -233,7 +226,7 @@ button.correct {
   text-shadow: 0 1px 3px white;
 }
 #hint {
-  margin: 3svh auto 0;
+  margin: 1.6svh auto 0;
 }
 #hint svg {
   fill: #ffdf70;
@@ -374,6 +367,17 @@ th {
   padding: 8px 4px;
   border-bottom: 1px solid #deedf5;
 }
+@media (min-aspect-ratio: 6/5) {
+  main:has(.game) {
+    padding-top: 0;
+  }
+  .game {
+    margin-top: 2svh;
+  }
+  .game .dial {
+    width: min(40vw, 49svh, 600px);
+  }
+}
 @media (max-height: 650px) and (orientation: landscape) {
   main {
     padding-top: 0;
@@ -389,19 +393,26 @@ th {
     margin-top: 1svh;
   }
 }
-@media (max-aspect-ratio: 11/10) {
-  header {
-    height: 9svh;
-  }
+@media (max-aspect-ratio: 9/10) {
   main {
     padding-top: 5svh;
   }
   .game {
-    gap: 4vw;
     margin-top: 8svh;
   }
+  #hint {
+    margin-top: 6svh;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  header {
+    height: 9svh;
+  }
+  .game {
+    gap: 4vw;
+  }
   .dial {
-    width: 48vw;
+    width: min(48vw, 51svh);
   }
   section {
     width: 40vw;
@@ -409,12 +420,6 @@ th {
   .choice {
     min-height: 8vw;
     font-size: 2.95vw;
-  }
-  .boat {
-    width: min(29vw, 25svh);
-  }
-  #hint {
-    margin-top: 6svh;
   }
   .track {
     display: none;
@@ -467,7 +472,6 @@ th {
   }
   main {
     padding-top: 1svh;
-    padding-bottom: 19svh;
   }
   h1 {
     font-size: clamp(25px, 7vw, 36px);
@@ -504,9 +508,6 @@ th {
     margin: 6svh auto 0 14vw;
     font-size: 16px;
   }
-  .boat {
-    width: min(38vw, 21svh);
-  }
   dialog {
     padding: 16px;
     font-size: 16px;
@@ -518,17 +519,6 @@ th {
 .reduce-motion * {
   animation: none !important;
   transition: none !important;
-}
-@media (min-aspect-ratio: 17/10) {
-  .boat {
-    width: min(19vw, 31svh);
-  }
-}
-@media (min-aspect-ratio: 11/10) and (max-aspect-ratio: 17/10) {
-  .boat {
-    right: 1.6%;
-    bottom: 1%;
-  }
 }
 @media (max-width: 650px) and (orientation: portrait) {
   .choice {
@@ -647,4 +637,71 @@ dialog .back {
   font:
     700 15px/1.35 "Nunito Variable",
     sans-serif;
+}
+
+/* Keep the retry message in view even with the software browser bars open. */
+h1:has(.retry:not(:empty)) > span:first-child,
+.retry:empty {
+  display: none;
+}
+.retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: #a51b3e;
+  background: #fff3e8;
+  border-radius: 0.6em;
+  padding: 0 0.45em;
+  box-shadow: 0 4px #f28a78;
+}
+.retry::before,
+.choice.wrong b::before,
+#check.retrying::before {
+  content: "×";
+  line-height: 1;
+  font-weight: 700;
+}
+.choice.wrong,
+#check.retrying {
+  background: #ffe3e5;
+  color: #9a1d37;
+  box-shadow:
+    inset 0 0 0 3px #df4561,
+    0 4px #b33452;
+  text-decoration: none;
+}
+.choice.wrong b {
+  background: #c52546;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.choice.wrong b::before {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: inherit;
+  font-size: 1.55em;
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .game:has(.target) {
+    margin-top: 1svh;
+    gap: 1svh;
+  }
+  .game:has(.target) .dial {
+    width: min(65vw, 31svh);
+  }
+  section:has(.target) {
+    gap: 1.2svh;
+  }
+  .game:has(.target) + #hint {
+    margin: 1.5svh auto 0;
+  }
+  section:has(.target) .feedback:not(:empty) {
+    position: static;
+  }
+  section:has(.target) p:has(~ .feedback:not(:empty)) {
+    display: none;
+  }
 }

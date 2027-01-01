@@ -14,12 +14,12 @@ Jag började med Solskola för att vi ville ha ett enkelt och roligt sätt att �
 
 ## Öva på klockan
 
-Välj **Klockan** på startsidan. En vanlig runda har tio slumpade frågor, fem av varje sort. Varje rätt svar ger katten en fisk. Om du svarar fel får du försöka igen. Tryck på **Ledtråd** om du behöver hjälp.
+Välj **Klockan** på startsidan. En vanlig runda har tio slumpade frågor, fem av varje sort. För varje rätt svar får en katt en fisk och en ny katt seglar in. Tryck på en kattunge för att höra den jama. Stryk över vilken katt som helst så spinner den och små hjärtan stiger upp. Om du svarar fel får du försöka igen. Tryck på **Ledtråd** om du behöver hjälp.
 
 | Läs av klockan | Ställ klockan |
 | --- | --- |
 | ![Klockan visar nio och barnet väljer bland fyra svar](docs/read.png) | ![Uppgiften är att ställa visarna på halv tio](docs/set.png) |
-| Välj det svar som passar klockan. | Dra visarna med fingret eller musen, eller använd knapparna. Tryck på **Kolla svaret**. |
+| Välj det svar som passar klockan. | Dra visarna eller använd knapparna. Ett helt varv med minutvisaren flyttar timvisaren en timme. Tryck på **Kolla svaret**. |
 
 Huset tar dig tillbaka till startsidan. Nästa gång du öppnar Klockan börjar en ny runda.
 
@@ -44,7 +44,7 @@ I started Solskola because our family wanted a simple, fun way to practise telli
 
 Solskola is a Swedish-first collection of browser exercises for children. **Clock** is the first playable exercise. The grey cards are placeholders. To switch languages, open the gear on the homepage and choose **Språk → English**.
 
-A default round alternates five multiple-choice questions with five questions where children set the hands themselves. The clock supports touch, mouse and keyboard controls. Open **Settings → Exercises → Clock** to change the question mix. Sound and animations can be turned off separately.
+A default round alternates five multiple-choice questions with five questions where children set the hands themselves. The clock supports touch, mouse and keyboard controls. Each full turn of the minute hand moves the hour hand by one hour. Correct answers feed a cat and bring a new boat into view. Tap visiting kittens for different calls, or stroke any cat to hear a purr and see floating hearts. Open **Settings → Exercises → Clock** to change the question mix. Sound and animations can be turned off separately.
 
 **Parents** shows attempts, correct answers, first-try results and time per attempt. The app stores settings and up to 50 rounds in localStorage. Anyone using the same browser profile on the same origin can view or clear this shared history. Timing includes idle time on a visible question and pauses during dialogs, rewards and kitten play. The app has no accounts, analytics or cross-device sync.
 

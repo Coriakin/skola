@@ -15,7 +15,7 @@ The reward in `public/meal.mp3` and [the animation preview](kitten-sound.mp4) co
 
 The excerpts were trimmed, filtered, levelled, faded and mixed in mono. Playback uses a bundled file and makes no requests to Freesound.
 
-The kitten's four calls and purr also come from dreamstobecome's [CC0 recording of Queen Felicia](https://freesound.org/people/dreamstobecome/sounds/424357/). The purr uses 17.12–19.60 s, with a crossfade for continuous playback. The trill, mew, peep and chirp start at 19.64, 51.67, 83.36 and 79.14 s respectively. The new expressions use the same illustration as the original kitten. Time spent playing with the kitten is excluded from practice timing.
+The kitten's four calls and purr also come from dreamstobecome's [CC0 recording of Queen Felicia](https://freesound.org/people/dreamstobecome/sounds/424357/). The purr uses 17.12–19.60 s, with a crossfade for continuous playback. The trill, mew, peep and chirp start at 19.64, 51.67, 83.36 and 79.14 s respectively. Visiting kittens cycle through the four calls and purr at 1.18–1.36× speed. Visiting adults purr at the original speed. The 48 visiting cats, their individual celebration poses and the raised-paw celebration were generated from the original sailor cat illustration and converted to WebP. Time spent playing with any cat is excluded from practice timing.
 
 The last answer uses `public/final-meal.mp3`. It includes the same meal followed at 1.8 seconds by two [CC0](https://creativecommons.org/publicdomain/zero/1.0/) effects, also heard in the [finale preview](finale.mp4).
 

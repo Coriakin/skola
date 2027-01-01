@@ -31,7 +31,7 @@ for (const [width, height] of [
     const answer = words(Number(angle.slice(7, -1)) * 2, "en");
     const right = el(".choice").filter({ hasText: answer });
     await el(".choice").filter({ hasNotText: answer }).first().tap();
-    await expect(el(".feedback")).toHaveText("Try again!");
+    await expect(el(".retry")).toHaveText("Try again!");
     await right.tap();
     await expect(el(".target")).toBeVisible();
     await expect(el("#check")).toBeInViewport({ ratio: 1 });
@@ -66,7 +66,7 @@ for (const [width, height] of [
     await dragMinute(7);
     await expect(el(".minute")).toHaveAttribute("aria-valuenow", "7");
     await el("#check").tap();
-    await expect(el(".feedback")).toHaveText("Try again!");
+    await expect(el(".retry")).toHaveText("Try again!");
     await dragMinute(14);
     await expect(el(".minute")).toHaveAttribute("aria-valuenow", "15");
     const target = await el(".target").innerText();
@@ -165,4 +165,45 @@ test("the final cheer follows the meal and stops on mute or replay", async ({
       await page.locator(".finish button").tap();
     }
   }
+});
+
+test("turning the minute hand through multiple laps carries the hour in both directions", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 660 });
+  await page.addInitScript(() =>
+    localStorage.setItem(
+      "solskola:clock",
+      JSON.stringify({ read: 0, set: 1, minutes: [0] }),
+    ),
+  );
+  await page.goto(
+    new URL("#/klockan", process.env.APP_URL || "http://127.0.0.1:5173/").href,
+  );
+  const dial = await page.locator(".dial").boundingBox();
+  const hour = page.locator(".hour");
+  const start = Number(await hour.getAttribute("aria-valuenow")) % 12;
+  async function turn(from, to) {
+    const at = (m) =>
+      page.mouse.move(
+        dial.x + dial.width * (0.5 + (85 / 332) * Math.sin((m * Math.PI) / 30)),
+        dial.y +
+          dial.height * (0.5 - (85 / 332) * Math.cos((m * Math.PI) / 30)),
+      );
+    await at(from);
+    await page.mouse.down();
+    const step = Math.sign(to - from) * 5;
+    for (let m = from + step; step > 0 ? m <= to : m >= to; m += step)
+      await at(m);
+    await page.mouse.up();
+  }
+  await turn(0, 135);
+  await expect(hour).toHaveAttribute(
+    "aria-valuenow",
+    String((start + 2) % 12 || 12),
+  );
+  await expect(page.locator(".minute")).toHaveAttribute("aria-valuenow", "15");
+  await turn(15, -120);
+  await expect(hour).toHaveAttribute("aria-valuenow", String(start || 12));
+  await expect(page.locator(".minute")).toHaveAttribute("aria-valuenow", "0");
 });

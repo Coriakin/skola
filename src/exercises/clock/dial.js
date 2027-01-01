@@ -34,10 +34,23 @@ export function dial(time, interactive, t) {
  <circle r="13" fill="currentColor"/><circle r="6" fill="white"/></svg>`;
 }
 // Only help on release, equally at all four quarters, including across 12.
-export function releasedMinute(raw) {
+function snap(raw) {
   const minute = Math.round(raw);
   const quarter = Math.round(minute / 15) * 15;
-  return ((Math.abs(minute - quarter) <= 2 ? quarter : minute) + 60) % 60;
+  return Math.abs(minute - quarter) <= 2 ? quarter : minute;
+}
+const wrap = (value, limit) => ((value % limit) + limit) % limit;
+export function releasedMinute(raw) {
+  return wrap(snap(raw), 60);
+}
+
+// Choose the adjacent turn at the 12 marker, in either direction.
+export function followMinute(previous, angle) {
+  const minute = angle / 6;
+  return minute + 60 * Math.round((previous - minute) / 60);
+}
+export function releaseTime(raw) {
+  return wrap(snap(raw), 720);
 }
 
 export function bindDial(svg, start, changed) {
@@ -74,7 +87,12 @@ export function bindDial(svg, start, changed) {
   svg.onpointerdown = (e) => {
     const hand = e.target.closest("g");
     if (drag || !e.isPrimary || !hand) return;
-    drag = { id: e.pointerId, hand, rect: svg.getBoundingClientRect() };
+    drag = {
+      time: h * 60 + m,
+      id: e.pointerId,
+      hand,
+      rect: svg.getBoundingClientRect(),
+    };
     svg.setPointerCapture(e.pointerId);
   };
   svg.onpointermove = (e) => {
@@ -87,15 +105,22 @@ export function bindDial(svg, start, changed) {
     drag.angle = angle;
     // Preview the exact angle without changing the committed answer.
     if (drag.hand === hour) draw(angle, m * 6);
-    else draw(h * 30 + angle / 12, angle);
+    else {
+      drag.time = followMinute(drag.time, angle);
+      draw(drag.time / 2, angle);
+    }
   };
   svg.onpointerup = (e) => {
     if (drag?.id !== e.pointerId) return;
-    const { hand, angle } = drag;
+    const { hand, angle, time } = drag;
     drag = null;
     if (angle === undefined) return;
     if (hand === hour) h = Math.round((angle - m / 2) / 30);
-    else m = releasedMinute(angle / 6);
+    else {
+      const value = releaseTime(time);
+      h = Math.floor(value / 60);
+      m = value % 60;
+    }
     update();
   };
   svg.onpointercancel = svg.onlostpointercapture = (e) => {

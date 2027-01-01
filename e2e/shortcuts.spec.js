@@ -26,7 +26,7 @@ test("Shift-click previews the real final question without logging attempts", as
     await page.locator(".hour").getAttribute("aria-valuenow"),
   );
   await page.locator("#check").click();
-  await expect(page.locator(".feedback")).toHaveText("Försök igen!");
+  await expect(page.locator(".retry")).toHaveText("Försök igen!");
   for (let i = 0; i < (Math.floor(time / 60) + 12 - hour) % 12; i++)
     await page.locator("#plusHour").click();
   for (let i = 0; i < (time % 60) / 15; i++)
@@ -87,4 +87,56 @@ test("kitten shortcuts force sunglasses only on taps", async ({ page }) => {
   await expect(boat).toHaveAttribute("data-mood", "purr");
   await page.mouse.up();
   await expect(boat).not.toHaveAttribute("data-mood", /.+/);
+});
+
+test("the fleet fits after resizing through the tablet breakpoints", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(url);
+  await page.locator("#score").click({ modifiers: ["Shift"] });
+  await expect(page.locator(".dock .sailor")).toHaveCount(9);
+  for (const [width, height] of [
+    [1360, 820],
+    [880, 812],
+    [680, 635],
+    [768, 915],
+    [390, 740],
+    [1024, 660],
+  ]) {
+    await page.setViewportSize({ width, height });
+    const fits = await page.evaluate(() => {
+      const dock = document.querySelector(".dock");
+      const adult = dock
+        .querySelector('[data-kind="cat"] img')
+        .getBoundingClientRect();
+      const kitten = dock
+        .querySelector('[data-kind="kitten"] img')
+        .getBoundingClientRect();
+      const tabby = document.querySelector(".boat").getBoundingClientRect();
+      const controls = [".dial", "section", "#hint"].map((s) =>
+        document.querySelector(s).getBoundingClientRect(),
+      );
+      const boats = Array.from(
+        document.querySelectorAll(".sailor,.boat"),
+        (el) => el.getBoundingClientRect(),
+      );
+      return (
+        adult.width >= tabby.width * 0.8 &&
+        kitten.width <= adult.width * 0.7 &&
+        dock.scrollWidth <= dock.clientWidth &&
+        boats.every(
+          (b) =>
+            b.left >= 0 &&
+            b.right <= innerWidth &&
+            b.bottom <= innerHeight &&
+            controls.every(
+              (c) =>
+                c.bottom <= b.top || c.left >= b.right || c.right <= b.left,
+            ),
+        )
+      );
+    });
+    expect(fits, `${width} × ${height}`).toBe(true);
+  }
 });

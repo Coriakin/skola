@@ -138,10 +138,12 @@ function show() {
     main.innerHTML = `<div class="finish"><h1>${t("Bra jobbat!", "Great job!")}</h1><p>${t("Du klarade alla frågor!", "You solved every question!")}</p><button class="primary">${t("Spela igen", "Play again")}</button></div>`;
     $(".finish button").onclick = start;
     theme.setFinished?.(true);
+    theme.arrive?.(index);
     stopCelebration = celebrate();
     return;
   }
   ex.mount(main, questions[index], { t, lang, submit, help: icon(Lightbulb) });
+  theme.arrive?.(index);
   resume();
 }
 function submit(value, correct) {

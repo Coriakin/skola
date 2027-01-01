@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { generate, words } from "../src/exercises/clock/questions.js";
@@ -43,4 +44,40 @@ test("release assists within two minute ticks on either side of every quarter", 
   assert.equal(releasedMinute(7.7), 8);
   assert.equal(words(7, "sv"), "12:07");
   assert.equal(words(187, "en"), "3:07");
+});
+
+import { followMinute, releaseTime } from "../src/exercises/clock/dial.js";
+import { crewOrder } from "../src/themes/crew.js";
+test("minute turns carry hours in either direction and snap across midnight", () => {
+  for (const sign of [-1, 1]) {
+    let time = 660;
+    for (let i = 1; i <= 800; i++) {
+      const angle = ((((sign * i) % 60) + 60) % 60) * 6;
+      time = followMinute(time, angle);
+      assert.equal(time, 660 + sign * i);
+    }
+  }
+  assert.equal(releaseTime(718), 0);
+  assert.equal(releaseTime(-1), 0);
+  assert.equal(releaseTime(-3), 717);
+  assert.equal(releaseTime(121), 120);
+});
+test("even a full 40-question round alternates distinct kittens and cats", () => {
+  const crew = crewOrder().slice(0, 40);
+  assert.equal(new Set(crew.map((x) => x.src)).size, 40);
+  crew.forEach(({ kind }, i) => assert.equal(kind, i % 2 ? "cat" : "kitten"));
+});
+
+test("all 48 visitors have their own celebration artwork", () => {
+  const artwork = new Set();
+  const crew = crewOrder();
+  assert.equal(crew.length, 48);
+  const read = (path) =>
+    readFileSync(new URL("../public/" + path, import.meta.url), "base64");
+  for (const { src, victory } of crew) {
+    const pose = read(victory);
+    assert.notEqual(pose, read(src));
+    artwork.add(pose);
+  }
+  assert.equal(artwork.size, 48);
 });

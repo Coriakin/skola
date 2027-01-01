@@ -39,7 +39,7 @@ function catVoice(enabled) {
     gain.gain.linearRampToValueAtTime(0, now + fade);
     source.stop(now + fade);
   }
-  async function play(name) {
+  async function play(name, rate = 1) {
     stop();
     if (!enabled() || !context) return;
     const request = (current = {});
@@ -48,6 +48,7 @@ function catVoice(enabled) {
     const source = (request.source = context.createBufferSource());
     const gain = (request.gain = context.createGain());
     source.buffer = clip;
+    source.playbackRate.value = rate;
     source.loop = name === "purr";
     source.connect(gain).connect(context.destination);
     if (source.loop) {
@@ -60,23 +61,23 @@ function catVoice(enabled) {
 }
 
 export function bindKitten(boat, { soundEnabled, canPlay, onPlaying }) {
-  const button = boat.querySelector(".pet");
   const voice = catVoice(soundEnabled);
-  let pointer,
+  let active,
+    pointer,
     timer,
     last = -1;
-  function reset() {
+  function settle(fade = 0) {
     clearTimeout(timer);
-    pointer = null;
-    delete boat.dataset.mood;
-    voice.stop();
+    if (active) delete active.dataset.mood;
+    active = null;
+    voice.stop(fade);
     onPlaying(false);
   }
-  function tap(event) {
-    if (!canPlay()) return;
-    voice.unlock();
-    clearTimeout(timer);
-    onPlaying(true);
+  function reset() {
+    pointer = null;
+    settle();
+  }
+  function tapTabby(event) {
     const rare = isDevShortcut(event) || Math.random() < 0.05;
     // Rotate randomly among the remaining calls so two taps sound different.
     last =
@@ -89,51 +90,73 @@ export function bindKitten(boat, { soundEnabled, canPlay, onPlaying }) {
     voice.play(call);
     timer = setTimeout(reset, rare ? 2200 : 850);
   }
-  function settle() {
-    voice.stop(0.22);
-    delete boat.dataset.mood;
-    onPlaying(false);
-  }
-  button.addEventListener("touchstart", voice.unlock, { passive: true });
-  button.oncontextmenu = (e) => e.preventDefault();
-  button.onpointerdown = (e) => {
-    if (!e.isPrimary || e.button !== 0 || !canPlay() || pointer) return;
-    voice.unlock();
-    clearTimeout(timer);
-    pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, stroked: false };
-    button.setPointerCapture(e.pointerId);
-    onPlaying(true);
-  };
-  button.onpointermove = (e) => {
-    if (pointer?.id !== e.pointerId) return;
-    const distance = Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y);
-    if (distance < (pointer.stroked ? 3 : 10)) return;
-    pointer.stroked = true;
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
-    if (boat.dataset.mood !== "purr") {
-      onPlaying(true);
-      boat.dataset.mood = "purr";
-      voice.play("purr");
-    }
-    clearTimeout(timer);
-    timer = setTimeout(settle, 450);
-  };
-  button.onpointerup = (e) => {
-    if (pointer?.id !== e.pointerId) return;
-    const { stroked } = pointer;
-    pointer = null;
-    if (!stroked) tap(e);
-    else {
-      clearTimeout(timer);
+
+  // One shared gesture and voice at a time, even when fingers cross boats.
+  function bind(button, cat, tap, purrRate) {
+    function begin() {
+      if (pointer || !canPlay()) return false;
       settle();
+      active = cat;
+      voice.unlock();
+      onPlaying(true);
+      return true;
     }
-  };
-  button.onpointercancel = button.onlostpointercapture = (e) => {
-    if (pointer?.id === e.pointerId) reset();
-  };
-  button.onclick = (e) => {
-    if (e.detail === 0) tap(e);
-  };
-  return { reset, mute: () => voice.stop() };
+    button.addEventListener("touchstart", voice.unlock, { passive: true });
+    button.oncontextmenu = (e) => e.preventDefault();
+    button.onpointerdown = (e) => {
+      if (!e.isPrimary || e.button !== 0 || !begin()) return;
+      pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, stroked: false };
+      button.setPointerCapture(e.pointerId);
+    };
+    button.onpointermove = (e) => {
+      if (pointer?.id !== e.pointerId) return;
+      const distance = Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y);
+      if (distance < (pointer.stroked ? 3 : 10)) return;
+      pointer.stroked = true;
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      if (cat.dataset.mood !== "purr") {
+        active = cat;
+        onPlaying(true);
+        cat.dataset.mood = "purr";
+        voice.play("purr", purrRate);
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => settle(0.22), 450);
+    };
+    button.onpointerup = (e) => {
+      if (pointer?.id !== e.pointerId) return;
+      const { stroked } = pointer;
+      pointer = null;
+      if (stroked) settle(0.22);
+      else tap(e);
+    };
+    button.onpointercancel = button.onlostpointercapture = (e) => {
+      if (pointer?.id === e.pointerId) reset();
+    };
+    button.onclick = (e) => {
+      if (e.detail === 0 && begin()) tap(e);
+    };
+  }
+  function bindVisitor(button, number) {
+    const young = button.dataset.kind === "kitten";
+    // Neighbouring kittens start with different calls. Each kitten remembers
+    // its next call and keeps its pitch for both greetings and strokes.
+    const calls = ["mew", "peep", "trill", "chirp"];
+    let next = number % calls.length;
+    const rate = young ? 1.18 + (number % 5) * 0.045 : 1;
+    bind(
+      button,
+      button,
+      () => {
+        button.dataset.mood = "greeting";
+        voice.play(young ? calls[next] : "purr", rate);
+        next = (next + 1) % calls.length;
+        timer = setTimeout(() => settle(0.14), young ? 950 : 1600);
+      },
+      rate,
+    );
+  }
+  bind(boat.querySelector(".pet"), boat, tapTabby, 1);
+  return { reset, bindVisitor, mute: () => voice.stop() };
 }

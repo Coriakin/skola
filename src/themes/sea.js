@@ -1,3 +1,4 @@
+import { bindCrew } from "./crew.js";
 import { coast } from "./coast.js";
 import { reducedMotion } from "../motion.js";
 import "./sea.css";
@@ -12,10 +13,10 @@ const finalMeal = new Audio("./final-meal.mp3");
 finalMeal.preload = "auto";
 const meal = new Audio("./meal.mp3");
 meal.preload = "auto";
-let kitten, mealTimer;
+let kitten, crew, eater, mealTimer;
 export const sea = {
   mount(root, options) {
-    root.innerHTML = `${coast}<div class="boat" style="--meal:${duration}ms">
+    root.innerHTML = `${coast}<div class="dock" style="--meal:${duration}ms"></div><div class="boat" style="--meal:${duration}ms">
       <div class="boat-art">
       <div class="kitten">
         <img src="./cat.webp" alt="">
@@ -27,14 +28,20 @@ export const sea = {
         <div class="catch">${fish}</div>
       </div>
       <img class="heart-cat" src="./heart-cat.webp" alt="">
+      <div class="heart-stream" aria-hidden="true">${heart.repeat(6)}</div>
       <div class="delight">${sparkle}${heart}${sparkle}</div>
       <div class="affection" aria-hidden="true">${heart}${heart}${heart}</div>
       </div>
       <button class="pet" type="button"></button>
     </div>`;
     kitten = bindKitten(root.querySelector(".boat"), options);
+    crew = bindCrew(root, kitten, fish, heart);
+  },
+  arrive(done) {
+    crew.arrive(done);
   },
   localize(t) {
+    crew.start(t);
     document
       .querySelector(".pet")
       .setAttribute("aria-label", t("Klappa katten", "Pet the kitten"));
@@ -45,7 +52,7 @@ export const sea = {
   },
   reset() {
     clearTimeout(mealTimer);
-    document.querySelector(".boat").classList.remove("happy");
+    eater?.classList.remove("happy");
     kitten.reset();
   },
   score(done, total) {
@@ -66,7 +73,8 @@ export const sea = {
       // A blocked or missing sound must never interrupt the round.
       clip.play().catch(() => {});
     }
-    const boat = document.querySelector(".boat");
+    const boat = crew.active() ?? document.querySelector(".boat");
+    eater = boat;
     if (reducedMotion()) return soundEnabled ? duration : 900;
     boat.classList.remove("happy");
     void boat.offsetWidth;

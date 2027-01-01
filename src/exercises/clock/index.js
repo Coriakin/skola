@@ -73,7 +73,7 @@ export default {
     const read = q.mode === "read",
       label = (x) => words(x, lang);
     let value = q.start;
-    root.innerHTML = `<h1>${read ? t("Hur mycket är klockan?", "What time is it?") : mode("set", t)}</h1>
+    root.innerHTML = `<h1><span>${read ? t("Hur mycket är klockan?", "What time is it?") : mode("set", t)}</span><span class="retry" role="alert"></span></h1>
  <div class="game">${dial(read ? q.answer : value, !read, t)}
  <section>${
    read
@@ -88,7 +88,14 @@ export default {
  <div class="feedback" role="status"></div></section></div>
  <button id="hint">${help} ${t("Ledtråd", "Hint")}</button>`;
     const feedback = root.querySelector(".feedback");
+    const retry = root.querySelector(".retry");
+    function clearFeedback() {
+      retry.textContent = "";
+      feedback.textContent = "";
+      root.querySelector("#check")?.classList.remove("retrying");
+    }
     function check(x, button) {
+      clearFeedback();
       const correct = x === q.answer;
       if (correct) {
         button.classList.add("correct");
@@ -97,9 +104,19 @@ export default {
         button.disabled = true;
         button.classList.add("wrong");
       }
-      feedback.textContent = correct
-        ? t("Helt rätt!", "Well done!")
-        : t("Försök igen!", "Try again!");
+      if (correct) feedback.textContent = t("Helt rätt!", "Well done!");
+      else {
+        retry.textContent = t("Försök igen!", "Try again!");
+        if (!read) button.classList.add("retrying");
+        const pressed = read ? button : retry;
+        if (!document.documentElement.classList.contains("reduce-motion"))
+          pressed.animate(
+            [0, -7, 6, -4, 3, 0].map((x) => ({
+              transform: `translateX(${x}px)`,
+            })),
+            { duration: 380 },
+          );
+      }
       submit(x, correct);
     }
     root
@@ -108,7 +125,7 @@ export default {
     if (!read) {
       const advance = bindDial(root.querySelector(".dial"), value, (x) => {
         value = x;
-        feedback.textContent = "";
+        clearFeedback();
       });
       root.querySelector("#plusHour").onclick = () => advance(true, 1);
       root.querySelector("#plusMinute").onclick = () => advance(false, 1);
@@ -116,6 +133,7 @@ export default {
       btn.onclick = () => check(value, btn);
     }
     root.querySelector("#hint").onclick = () => {
+      clearFeedback();
       const n = (q.answer % 60) / 5 || 12;
       feedback.textContent =
         t("Blå på " + n + " betyder ", "Blue at " + n + " means ") +

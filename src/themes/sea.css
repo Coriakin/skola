@@ -218,10 +218,10 @@
   display: none;
 }
 .boat.finished {
-  right: 50%;
-  bottom: 2%;
-  width: min(50svh, 72vw);
-  transform: translateX(50%);
+  grid-column: 1/-1;
+  grid-row: 1;
+  justify-self: center;
+  width: min(39svh, 56vw);
   z-index: 1;
   animation: arrive 0.65s ease-out;
 }
@@ -251,19 +251,243 @@
 }
 @keyframes arrive {
   from {
-    transform: translate(50%, 10%) scale(0.6);
+    transform: translateY(10%) scale(0.6);
   }
   65% {
-    transform: translate(50%, -3%) scale(1.04);
+    transform: translateY(-3%) scale(1.04);
   }
 }
-@media (max-height: 520px) {
-  .boat.finished {
-    width: 36svh;
+.heart-stream {
+  display: none;
+}
+.finished .heart-stream {
+  display: block;
+}
+.heart-stream svg {
+  position: absolute;
+  width: 22%;
+  top: 42%;
+  left: -6%;
+  opacity: 0;
+  animation: float-heart 2.2s ease-out infinite;
+}
+.heart-stream svg:nth-child(even) {
+  left: 86%;
+  animation-delay: -0.35s;
+}
+.heart-stream svg:nth-child(3) {
+  left: -19%;
+  top: 60%;
+  animation-delay: -0.75s;
+}
+.heart-stream svg:nth-child(4) {
+  left: 97%;
+  top: 65%;
+  animation-delay: -1.1s;
+}
+.heart-stream svg:nth-child(5) {
+  left: 4%;
+  animation-delay: -1.5s;
+}
+.heart-stream svg:nth-child(6) {
+  left: 76%;
+  animation-delay: -1.85s;
+}
+.reduce-motion .heart-stream svg:nth-child(-n + 2) {
+  opacity: 1;
+}
+.fireworks {
+  z-index: 2;
+}
+
+/* Keep the boats in normal flow. Only the original cat rises
+   alongside the hint, leaving the centre clear. */
+body:has(.game, .finish) {
+  display: flex;
+  flex-direction: column;
+}
+#scene:has(.dock) {
+  --side: min(14vw, 20svh);
+  --kitten-slot: max(44px, min(6.4vw, 9.5svh));
+  /* Leave room for five kittens and four adults before the last answer. */
+  --adult-slot: min(
+    var(--side) * 0.88,
+    (97vw - var(--side) - 5 * var(--kitten-slot) - 8px) / 4
+  );
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--side);
+  align-items: end;
+  padding: 1.6svh 1.5vw 1svh;
+}
+.boat {
+  position: relative;
+  min-width: 0;
+  pointer-events: none;
+}
+.boat:not(.finished) {
+  margin-top: max(-10svh, -95px);
+}
+.dock {
+  padding-inline: 3px;
+  display: flex;
+  /* First visitor stays beside the tabby. Fill to the left, then upwards. */
+  flex-flow: row-reverse wrap-reverse;
+  align-items: flex-start;
+  min-width: 0;
+}
+.sailor:focus-visible {
+  outline: 3px solid #16345d;
+  outline-offset: -2px;
+}
+.sailor,
+.sailor:is(:hover, :active):enabled {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 40%;
+  box-shadow: none;
+  background: transparent;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.dock .sailor {
+  flex: 0 0 max(44px, var(--adult-slot));
+  min-width: 0;
+  aspect-ratio: 1;
+}
+.dock .sailor[data-kind="kitten"] {
+  flex-basis: var(--kitten-slot);
+}
+.sailor.sailing {
+  animation: sail-in 1.65s ease-in-out;
+}
+.skiff {
+  display: block;
+  width: 100%;
+  animation: bob 3s ease-in-out infinite;
+  scale: -1 1;
+}
+/* Keep the full button tappable and the smaller boats on the waterline. */
+.sailor[data-kind="kitten"] .skiff {
+  scale: -0.88 0.88;
+  transform-origin: bottom center;
+}
+.sailor img {
+  width: 100%;
+  display: block;
+}
+.dock .sailor:nth-child(even) .skiff {
+  animation-delay: -1.4s;
+}
+.sailor .catch {
+  left: 40%;
+  top: 40%;
+}
+.sailor.happy .skiff {
+  animation: savour var(--meal) ease-in-out;
+}
+.sailor .affection {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sailor[data-mood] .skiff {
+  animation: nuzzle 0.85s ease-in-out infinite;
+}
+.joy {
+  display: none;
+  position: absolute;
+  top: 17%;
+  left: 77%;
+  width: 26%;
+}
+[data-mood="greeting"] .joy,
+.sailor.happy .joy {
+  display: block;
+  animation: float-heart 1.4s ease-out;
+}
+.sailor.happy .joy {
+  animation: delight var(--meal) ease-out both;
+  --drift: 4%;
+}
+@keyframes sail-in {
+  from {
+    transform: translateX(var(--start)) rotate(-4deg);
+  }
+  80% {
+    transform: translate(2%, -4%) rotate(3deg);
+  }
+  92% {
+    transform: translate(-1%, 1%) rotate(-2deg);
   }
 }
-@media (max-width: 520px) and (orientation: portrait) {
+#scene:has(.finished) .dock {
+  grid-column: 1/-1;
+  grid-row: 2;
+  justify-content: center;
+  margin-top: 1svh;
+}
+/* Swap poses in place so the hull stays on the same waterline. */
+.skiff .victory {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+#scene:has(.finished) .skiff:has(.victory) img:first-child {
+  opacity: 0;
+}
+#scene:has(.finished) .skiff .victory {
+  opacity: 1;
+}
+#scene:has(.finished) .sailor:not([data-mood="purr"]) .affection svg {
+  top: 3%;
+  left: 20%;
+  width: clamp(13px, 20%, 30px);
+  animation: float-heart 2.1s var(--phase) ease-out infinite;
+}
+#scene:has(.finished)
+  .sailor:not([data-mood="purr"])
+  .affection
+  svg:nth-child(2) {
+  left: 62%;
+  animation-delay: calc(var(--phase) - 1.05s);
+}
+#scene:has(.finished)
+  .sailor:not([data-mood="purr"])
+  .affection
+  svg:last-child {
+  display: none;
+}
+.reduce-motion
+  #scene:has(.finished)
+  .sailor:not([data-mood="purr"])
+  .affection
+  svg:first-child {
+  opacity: 1;
+  top: -15%;
+  left: 40%;
+}
+@media (max-width: 650px) {
+  #scene:has(.dock) {
+    --side: min(20vw, 11svh);
+    --adult-slot: min(var(--side) * 0.88, 8.5svh);
+  }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  #hint {
+    margin: 5svh auto 0;
+  }
   .boat.finished {
-    width: min(50svh, 85vw);
+    width: min(38svh, 60vw);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .boat.finished {
+    width: 30svh;
   }
 }
